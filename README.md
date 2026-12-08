@@ -1,95 +1,65 @@
-# 🌤️ SkyCast – Weather Forecast Application
+# Rose SkyCast - Weather Forecast App
 
-A modern, responsive weather forecasting web application that provides real-time weather information, current atmospheric conditions, and a 5-day forecast for cities around the world.
+A weather app where you search for a city and see the current weather plus a 5-day forecast. Built with HTML, Tailwind CSS (CDN), custom CSS and vanilla JavaScript.
 
-**SkyCast** makes checking the weather simple, fast, and convenient with a clean interface, location-based weather updates, and dynamic weather backgrounds.
+## Features
 
-## 🚀 Live Demo
+- Search any city
+- "Use my location" button (browser permission needed)
+- Temperature, feels like, humidity, wind, UV index, sunrise and sunset
+- 5-day forecast with high/low, rain chance and wind
+- °C / °F toggle (only for today's temperature)
+- Recent searches saved in localStorage
+- Background and icon change with the weather
+- Alerts for extreme heat (above 40°C) and freezing temperatures (below 0°C)
+- Error messages for empty or unknown cities
+- Works on desktop, tablet and mobile
 
-🔗 **Live Website:** [View SkyCast](https://20rosh.github.io/Roshani_SkyCast-Weather-App/)
+## APIs used
 
-🔗 **GitHub Repository:** [Roshani_SkyCast-Weather-App](https://github.com/20rosh/Roshani_SkyCast-Weather-App)
+- [Open-Meteo Forecast API](https://open-meteo.com/) for weather
+- [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api) to convert a city name into coordinates
 
-## ✨ Features
+Neither needs an API key.
 
-- 🌍 **City Search:** Search for weather information by city name.
-- 📍 **Current Location:** Get weather updates using your device's geolocation.
-- 🌡️ **Real-Time Weather:** View current temperature and weather conditions.
-- 📅 **5-Day Forecast:** Check upcoming weather conditions.
-- 🌤️ **Dynamic Backgrounds:** Weather-based visual backgrounds.
-- 🌡️ **Temperature Conversion:** Switch between Celsius and Fahrenheit.
-- 🔍 **Search History:** Access recently searched cities using Local Storage.
-- ⚠️ **Weather Alerts:** Receive alerts for extremely high temperatures.
-- 📱 **Responsive Design:** Works across desktop, tablet, and mobile devices.
-- ❌ **Input Validation:** Displays helpful messages for empty or invalid searches.
+## How to run
 
-## 🛠️ Technologies Used
+1. Clone the repo
+2. Open the folder in VS Code and use the Live Server extension, or run `python -m http.server 5500` and open `http://localhost:5500`
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Application structure |
-| CSS3 | Styling and responsive design |
-| JavaScript (ES6+) | Application logic and interactivity |
-| Open-Meteo API | Weather and forecast data |
-| Browser Geolocation API | Current location detection |
-| Local Storage | Saving recent searches |
-| Git & GitHub | Version control and project hosting |
-| GitHub Pages | Deployment |
+There's no `npm install` step. Location only works on localhost or HTTPS.
 
-## 📂 Project Structure
+## Files
 
-```text
-Roshani_SkyCast-Weather-App/
-│
-├── index.html       # Main application structure
-├── styles.css       # Styling and responsive layout
-├── script.js        # Weather functionality and API integration
-├── README.md        # Project documentation
-└── .gitignore       # Git ignored files configuration
+```
+index.html   - page structure
+styles.css   - glass look, weather themes, responsive styles
+script.js    - API calls, rendering, events
 ```
 
-## 🌐 API Integration
+## What I learned
 
-SkyCast uses the free [Open-Meteo API](https://open-meteo.com/) to retrieve weather information.
+- Using `fetch` with `async/await` and handling failed requests.
+- Two chained API calls (city name -> coordinates -> weather)
+- Saving and reading data with localStorage
+- Using the Geolocation API and its error cases.
 
-The application uses weather data services for:
+## Known limitations
 
-- Current weather conditions
-- Temperature information
-- Weather codes and descriptions
-- Forecast information
+- The forecast cards are always in Celsius; the toggle only changes today's temperature
+- Search takes the first matching city, so common names (e.g. "Springfield") may pick the wrong one.
 
-No API key is required for the standard Open-Meteo public API endpoints used by this project.
+## Ideas to add later
 
-## 📸 Application Highlights
+- Hourly forecast
+- Pick from several matching cities
+- Remember the last unit chosen
 
-- Simple and user-friendly interface.
-- Dynamic weather presentation.
-- Easy city-based weather search.
-- Current weather and forecast information in one place.
 
-## 🔮 Future Improvements
+## Author
 
-- Add hourly weather forecasts.
-- Add interactive weather charts.
-- Include air quality information.
-- Add weather maps.
-- Introduce severe weather notifications.
-- Add saved favorite cities.
+**Roshani Singh** — Software Developer, Nagpur, India.
 
-## 👩‍💻 Author
+## Support
 
-**Roshani Singh**
-
-B.Tech – Computer Science and Engineering 2022-2026
-
-- GitHub: [@20rosh](https://github.com/20rosh)
-- LinkedIn: [Connect with me](https://www.linkedin.com/in/roshanisingh2005/)
-
-## ⭐ Support
-
-If you find this project useful, consider giving it a ⭐ on GitHub!
-
----
-
-**Built with ❤️ by Roshani Singh**
+For questions or opportunities, email [roshanisingh2005@gmail.com](mailto:roshanisingh2005@gmail.com).
