@@ -1,19 +1,24 @@
 # Rose SkyCast - Weather Forecast App
 
-A weather app where you search for a city and see the current weather plus a 5-day forecast. Built with HTML, Tailwind CSS (CDN), custom CSS and vanilla JavaScript.
+A weather app where you can search for a city and see the current weather plus a 5-day forecast. 
+Built with HTML, Tailwind CSS (CDN), custom CSS and vanilla JavaScript.
+(used AI for better UI).
+
+## LIVE:
+https://20rosh.github.io/Rose_SkyCast-Weather-App/
 
 ## Features
 
 - Search any city
 - "Use my location" button (browser permission needed)
 - Temperature, feels like, humidity, wind, UV index, sunrise and sunset
-- 5-day forecast with date, high/low temperature, wind and humidity, each shown with an icon
+- 5-day forecast with high/low, rain chance and wind
 - °C / °F toggle (only for today's temperature)
 - Recent searches saved in localStorage
 - Background and icon change with the weather
 - Alerts for extreme heat (above 40°C) and freezing temperatures (below 0°C)
-- Error messages for empty or unknown cities
-- Works on desktop, tablet and mobile
+- Error messages for empty or unknown cities.
+- Works on desktop, tablet and mobile.
 
 ## APIs used
 
@@ -27,7 +32,6 @@ Neither needs an API key.
 1. Clone the repo
 2. Open the folder in VS Code and use the Live Server extension, or run `python -m http.server 5500` and open `http://localhost:5500`
 
-There's no `npm install` step. Location only works on localhost or HTTPS.
 
 ## Files
 
@@ -59,6 +63,7 @@ script.js    - API calls, rendering, events
 ## Author
 
 **Roshani Singh** — Software Developer, Nagpur, India.
+
 
 ## Support
 
