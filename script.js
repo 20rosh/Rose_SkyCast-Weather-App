@@ -62,9 +62,13 @@ function showLoading(message) {
     '<div class="forecast-skeleton">Loading forecast...</div>';
 }
 
-function formatDay(dateString) {
+function formatForecastDate(dateString) {
   const date = new Date(`${dateString}T12:00:00`);
-  return date.toLocaleDateString("en-US", { weekday: "long" });
+  return date.toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
 }
 
 function formatTime(isoString) {
@@ -143,7 +147,7 @@ async function loadWeather(place) {
     current:
       "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m",
     daily:
-      "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset,uv_index_max",
+      "weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,relative_humidity_2m_mean,sunrise,sunset,uv_index_max",
     timezone: "auto",
     forecast_days: "6",
   });
@@ -237,17 +241,17 @@ function showForecast(daily) {
     const [label, icon] = getWeatherInfo(daily.weather_code[i]);
     const high = Math.round(daily.temperature_2m_max[i]);
     const low = Math.round(daily.temperature_2m_min[i]);
-    const rain = daily.precipitation_probability_max?.[i] ?? 0;
-    const wind = Math.round(daily.wind_speed_10m_max?.[i] ?? 0);
+    const wind = daily.wind_speed_10m_max?.[i];
+    const humidity = daily.relative_humidity_2m_mean?.[i];
 
     html += `
       <article class="forecast-card">
-        <p class="forecast-day">${formatDay(daily.time[i])}</p>
-        <div class="forecast-icon" aria-label="${label}">${icon}</div>
-        <p class="forecast-temp">${high}° <span class="text-white/50">${low}°</span></p>
-        <div class="forecast-meta">
-          <span>💧 ${rain}%</span>
-          <span>🌬️ ${wind}</span>
+        <p class="forecast-day"><span aria-hidden="true">📅</span> ${formatForecastDate(daily.time[i])}</p>
+        <div class="forecast-icon" role="img" aria-label="${label}">${icon}</div>
+        <div class="forecast-details">
+          <p class="forecast-detail"><span aria-hidden="true">🌡️</span><span>${high}° / ${low}°C</span></p>
+          <p class="forecast-detail"><span aria-hidden="true">🌬️</span><span>${wind == null ? "--" : Math.round(wind)} km/h</span></p>
+          <p class="forecast-detail"><span aria-hidden="true">💧</span><span>${humidity == null ? "--" : Math.round(humidity)}%</span></p>
         </div>
       </article>
     `;

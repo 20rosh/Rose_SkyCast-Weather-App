@@ -7,7 +7,7 @@ A weather app where you search for a city and see the current weather plus a 5-d
 - Search any city
 - "Use my location" button (browser permission needed)
 - Temperature, feels like, humidity, wind, UV index, sunrise and sunset
-- 5-day forecast with high/low, rain chance and wind
+- 5-day forecast with date, high/low temperature, wind and humidity, each shown with an icon
 - °C / °F toggle (only for today's temperature)
 - Recent searches saved in localStorage
 - Background and icon change with the weather
